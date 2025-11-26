@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "Account API",
+    "_postman_id": "12345678-abcd-efgh-ijkl-987654321000",
+    "description": "Коллекция для тестирования Account API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 100000001,\n  \"username\": \"alex\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"secret123\",\n  \"birthDate\": \"1990-01-01\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/account",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["account"]
+        }
+      }
+    },
+    {
+      "name": "Get Account By Id",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/account/byId?id=100000001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["account", "byId"],
+          "query": [{ "key": "id", "value": "100000001" }]
+        }
+      }
+    },
+    {
+      "name": "Remove Account",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:3000/account?id=100000001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["account"],
+          "query": [{ "key": "id", "value": "100000001" }]
+        }
+      }
+    },
+    {
+      "name": "Change Password",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 100000001,\n  \"newPassword\": \"newSecret456\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/account/password",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["account", "password"]
+        }
+      }
+    },
+    {
+      "name": "Edit Account",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"alexander\",\n  \"email\": \"alexander@example.com\",\n  \"birthDate\": \"1991-02-02\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/account/update?id=100000001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["account", "update"],
+          "query": [{ "key": "id", "value": "100000001" }]
+        }
+      }
+    }
+  ]
+}
